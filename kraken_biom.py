@@ -61,12 +61,12 @@ def tax_fmt(tax_lvl, end):
         if "G" in tax_lvl and tax_lvl["S"].startswith(tax_lvl["G"]):
             tax_lvl["S"] = tax_lvl["S"][len(tax_lvl["G"])+1:]
     if "SS" in tax_lvl:
-        if "S" in tax_lvl and tax_lvl["SS"].startswith(tax_lvl["S"]):
+        if tax_lvl["SS"].startswith(tax_lvl["S"]) and "S" in tax_lvl:
             tax_lvl["SS"] = tax_lvl["SS"][len(tax_lvl["S"])+1:]
     
     # print(ranks[:end])
     tax = ["{}__{}".format(r.lower(), tax_lvl[r] if r in tax_lvl else '') 
-             for r in ranks[:end+1]]
+             for r in ranks[:1+end]]
     # add empty identifiers for ranks beyond end
     #TODO: remove the :-1 when SS support is added
     tax.extend(["{}__".format(r.lower()) for r in ranks[end+1:-1]])
@@ -76,7 +76,7 @@ def tax_fmt(tax_lvl, end):
     # kingdom/phylum/class/etc. So this is a hack to shoehorn the kraken-report
     # data into that format.
     if tax[0].startswith('d'):
-        tax[0] = "k"+tax[0][1:]
+        tax[0] = tax[0][1:]+"k"
 
     # print(tax)
     return tax
