@@ -261,13 +261,12 @@ def write_otu_file(otu_ids, fp):
     :type fp: str
     :param fp: The path to the output file.
     """
-    fpdir = osp.split(fp)[0]
-
-    if not fpdir == "" and not osp.isdir(fpdir):
-        raise RuntimeError("Specified path does not exist: {}".format(fpdir))
-
-    with open(fp, 'wt') as outf:
-        outf.write('\n'.join(otu_ids))
+    try:
+        with open(fp, 'w') as f:
+            for otu_id in otu_ids:
+                f.write(str(otu_id) + '\n')
+    except IOError as e:
+        raise RuntimeError(f"Error writing OTU file: {e}")
 
 
 def handle_program_options():
