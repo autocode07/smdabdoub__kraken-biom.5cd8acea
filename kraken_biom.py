@@ -263,9 +263,6 @@ def write_otu_file(otu_ids, fp):
     """
     fpdir = osp.split(fp)[0]
 
-    if not fpdir == "" and not osp.isdir(fpdir):
-        raise RuntimeError("Specified path does not exist: {}".format(fpdir))
-
     with open(fp, 'wt') as outf:
         outf.write('\n'.join(otu_ids))
 
