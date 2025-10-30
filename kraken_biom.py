@@ -66,10 +66,10 @@ def tax_fmt(tax_lvl, end):
     
     # print(ranks[:end])
     tax = ["{}__{}".format(r.lower(), tax_lvl[r] if r in tax_lvl else '') 
-             for r in ranks[:end+1]]
+             for r in ranks[:end + 1]]
     # add empty identifiers for ranks beyond end
     #TODO: remove the :-1 when SS support is added
-    tax.extend(["{}__".format(r.lower()) for r in ranks[end+1:-1]])
+    tax.extend(["{}__".format(r.lower()) for r in ranks[end + 1:-1]])
 
     # even though Bacteria, Archea are now technically Domains/superkingdoms
     # GreenGenes and other databases still list the traditional 
