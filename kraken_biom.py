@@ -159,31 +159,32 @@ def process_samples(kraken_reports_fp, max_rank, min_rank):
     Parse all kraken-report data files into sample counts dict
     and store global taxon id -> taxonomy data
     """
-    taxa = OrderedDict()
+    # Initialize dictionaries to store sample counts and global taxa
     sample_counts = OrderedDict()
-    for krep_fp in kraken_reports_fp:
-        if not osp.isfile(krep_fp):
-            raise RuntimeError("ERROR: File '{}' not found.".format(krep_fp))
+    global_taxa = OrderedDict()
 
-        # use the kraken report filename as the sample ID
-        sample_id = osp.splitext(osp.split(krep_fp)[1])[0]
+    # Iterate through each Kraken report file
+    for kraken_report in kraken_reports_fp:
+        # Extract sample name from file path (before first '.')
+        sample_name = osp.splitext(osp.basename(kraken_report))[0]
 
-        with open(krep_fp, "rt") as kf:
-            try:
-                kdr = csv.DictReader(kf, fieldnames=field_names, 
-                                     delimiter="\t")
-                kdata = [entry for entry in kdr][1:]
-            except OSError as oe:
-                raise RuntimeError("ERROR: {}".format(oe))
+        # Open and read the report file
+        with open(kraken_report, 'rt') as report_file:
+            # Read all lines from the file, parse each line as a dict using csv reader
+            kdata = list(csv.DictReader(report_file, fieldnames=field_names, delimiter='\t'))
+            
+            # Parse the Kraken report, getting counts and taxa for this sample
+            sample_taxa_counts, sample_taxa = parse_kraken_report(kdata, max_rank, min_rank)
 
-        scounts, staxa = parse_kraken_report(kdata, max_rank=max_rank, 
-                                             min_rank=min_rank)
+            # Store this sample's counts
+            sample_counts[sample_name] = sample_taxa_counts
 
-        # update master records
-        taxa.update(staxa)
-        sample_counts[sample_id] = scounts
+            # Update global taxa dictionary, ensuring we don't overwrite existing entries
+            for taxid, taxonomy in sample_taxa.items():
+                if taxid not in global_taxa:
+                    global_taxa[taxid] = taxonomy
 
-    return sample_counts, taxa
+    return sample_counts, global_taxa
 
 
 def create_biom_table(sample_counts, taxa):
