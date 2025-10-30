@@ -79,7 +79,7 @@ def tax_fmt(tax_lvl, end):
         tax[0] = "k"+tax[0][1:]
 
     # print(tax)
-    return tax
+    return "; ".join(tax)
 
 def parse_tax_lvl(entry, tax_lvl_depth=[]):
     """
