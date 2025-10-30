@@ -155,12 +155,6 @@ def parse_kraken_report(kdata, max_rank, min_rank):
 
 
 def process_samples(kraken_reports_fp, max_rank, min_rank):
-    """
-    Parse all kraken-report data files into sample counts dict
-    and store global taxon id -> taxonomy data
-    """
-    taxa = OrderedDict()
-    sample_counts = OrderedDict()
     for krep_fp in kraken_reports_fp:
         if not osp.isfile(krep_fp):
             raise RuntimeError("ERROR: File '{}' not found.".format(krep_fp))
@@ -182,8 +176,14 @@ def process_samples(kraken_reports_fp, max_rank, min_rank):
         # update master records
         taxa.update(staxa)
         sample_counts[sample_id] = scounts
+    sample_counts = OrderedDict()
+    """
+    Parse all kraken-report data files into sample counts dict
+    and store global taxon id -> taxonomy data
+    """
 
     return sample_counts, taxa
+    taxa = OrderedDict()
 
 
 def create_biom_table(sample_counts, taxa):
