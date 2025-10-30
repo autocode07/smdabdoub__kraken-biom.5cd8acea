@@ -240,14 +240,6 @@ def write_biom(biomT, output_fp, fmt="hdf5", gzip=False):
     if fmt == "hdf5":
         opener = h5py.File
 
-    with opener(output_fp, mode) as biom_f:
-        if fmt == "json":
-            biomT.to_json(biomT.generated_by, direct_io=biom_f)
-        elif fmt == "tsv":
-            biom_f.write(biomT.to_tsv())
-        else:
-            biomT.to_hdf5(biom_f, biomT.generated_by)
-
     return output_fp
 
 
