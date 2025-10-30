@@ -228,7 +228,6 @@ def write_biom(biomT, output_fp, fmt="hdf5", gzip=False):
     :param fmt: One of: hdf5, json, tsv. The BIOM version the table will be
                 output (2.x, 1.0, 'classic').
     """
-    opener = open
     mode = 'w'
     if gzip and fmt != "hdf5":
         if not output_fp.endswith(".gz"):
